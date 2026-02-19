@@ -56,6 +56,21 @@ export default function App() {
     setQuery("");
   };
 
+  const handleClick = (name: string) => {
+    const sliced = value.slice(startPosition! + 1);
+    const index = sliced.search(/[^a-zA-Z0-9]/);
+
+    setValue(
+      value.slice(0, startPosition!) +
+        "@" +
+        name +
+        value.slice(index === -1 ? value.length : startPosition! + index + 1),
+    );
+
+    setQuery("");
+    setStartPosition(null);
+  };
+
   const beforeCaret =
     startPosition !== null ? value.slice(0, startPosition + 1) : "";
 
@@ -77,30 +92,7 @@ export default function App() {
               .filter((el) => el.startsWith(query))
               .map((el) => (
                 <li key={el}>
-                  <button
-                    onMouseDown={(e) => {
-                      e.preventDefault();
-
-                      const sliced = value.slice(startPosition! + 1);
-                      const index = sliced.search(/[^a-zA-Z0-9]/);
-
-                      setValue(
-                        value.slice(0, startPosition!) +
-                          "@" +
-                          el +
-                          value.slice(
-                            index === -1
-                              ? value.length
-                              : startPosition! + index + 1,
-                          ),
-                      );
-
-                      setQuery("");
-                      setStartPosition(null);
-                    }}
-                  >
-                    {el}
-                  </button>
+                  <button onMouseDown={() => handleClick(el)}>{el}</button>
                 </li>
               ))}
           </ul>
