@@ -51,6 +51,11 @@ export default function App() {
     }
   };
 
+  const handleBlur = () => {
+    setStartPosition(null);
+    setQuery("");
+  };
+
   const beforeCaret =
     startPosition !== null ? value.slice(0, startPosition + 1) : "";
 
@@ -73,18 +78,20 @@ export default function App() {
               .map((el) => (
                 <li key={el}>
                   <button
-                    onClick={() => {
-                      const sliced = value.slice(startPosition + 1);
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+
+                      const sliced = value.slice(startPosition! + 1);
                       const index = sliced.search(/[^a-zA-Z0-9]/);
 
                       setValue(
-                        value.slice(0, startPosition) +
+                        value.slice(0, startPosition!) +
                           "@" +
                           el +
                           value.slice(
                             index === -1
                               ? value.length
-                              : startPosition + index + 1,
+                              : startPosition! + index + 1,
                           ),
                       );
 
@@ -106,6 +113,7 @@ export default function App() {
         onChange={handleChange}
         rows={6}
         className={styles.textarea}
+        onBlur={handleBlur}
       />
 
       {startPosition !== null && (
